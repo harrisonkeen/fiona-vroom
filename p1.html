@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fiona Vroom · website concept</title>
+<meta name="description" content="Website concept for Fiona Vroom, actor. Not her official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/photos/sweater.webp" fetchpriority="high">
+<!-- Package 1 · The Autumn Issue: her "femme fatale autumn" shoot (orange sweater, red hair) set as a magazine cover; a gust of maple leaves on load. -->
+<style>
+  :root {
+    --siding: #8f897f;      /* hero backdrop, sampled from the sweater photo's siding (#8c877b–#97948e) */
+    --paper: #f5efe6;
+    --paper-2: #ebe2d5;
+    --ink: #1d2422;
+    --spruce: #1f3a35;      /* bands + footer */
+    --spruce-d: #152824;
+    --cream: #f7f1e8;
+    --dim: rgba(29, 36, 34, .66);
+    --rust: #c4501d;        /* clickables only (her sweater) */
+    --amber: #d98a2b; --maroon: #8e2f1c; --ochre: #c99a3a;  /* leaves: decoration only */
+    --gutter: clamp(18px, 5vw, 84px);
+    --display: "DM Serif Display", Georgia, serif;
+    --text: "Karla", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--siding); scroll-behavior: smooth; }
+  html.at-end { background: var(--spruce-d); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h2 { font: 400 clamp(36px, 4.6vw, 62px)/1.02 var(--display); margin: 0 0 .45em; letter-spacing: -.01em; }
+  h2 em { color: var(--maroon); }
+  .kicker { font: 700 12px/1 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin: 0 0 14px; display: flex; gap: 12px; align-items: center; }
+  .kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; opacity: .5; }
+  .sec { padding: clamp(70px, 9vw, 130px) var(--gutter); position: relative; }
+  .link { color: var(--rust); font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .link:hover { text-decoration-thickness: 3px; }
+
+  /* ---------- Hero: the cover ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 560px; background: var(--siding); overflow: hidden; color: var(--ink); }
+  .hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: min(64%, 1000px); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 22%;
+    -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0,0,0,.5) 18%, #000 40%); mask: linear-gradient(90deg, transparent 0, rgba(0,0,0,.5) 18%, #000 40%); }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(transparent, rgba(31, 58, 53, .3)); pointer-events: none; }
+  .masthead { position: absolute; left: var(--gutter); top: clamp(26px, 5vw, 56px); right: var(--gutter); display: flex; justify-content: space-between;
+    font: 700 12px/1 var(--text); letter-spacing: .24em; text-transform: uppercase; color: rgba(29, 36, 34, .72); z-index: 3; }
+  .masthead span:last-child { color: var(--cream); }
+  .cover { position: absolute; left: var(--gutter); bottom: clamp(70px, 12%, 140px); z-index: 3; max-width: 46%; }
+  .cover h1 { margin: 0; font: 400 clamp(64px, 10.4vw, 168px)/.86 var(--display); letter-spacing: -.02em; }
+  .cover h1 .l2 { display: block; font-style: italic; padding-left: .5em; }
+  .i-dot { position: relative; display: inline-block; }
+  .i-dot .leaf { position: absolute; left: 50%; top: -.06em; width: .3em; height: .3em; margin-left: -.15em; color: var(--rust);
+    animation: settle 1.9s cubic-bezier(.3, .7, .35, 1) .35s both; }
+  @keyframes settle {
+    0% { transform: translate(-6em, -3.2em) rotate(-320deg) scale(1.4); opacity: 0; }
+    15% { opacity: 1; }
+    70% { transform: translate(.25em, .08em) rotate(18deg) scale(1); }
+    100% { transform: none; }
+  }
+  .cover .line { margin: 26px 0 0; font: 500 17px/1.5 var(--text); max-width: 30ch; }
+  .cover .line b { font-weight: 700; }
+  .cover .go { display: inline-block; margin-top: 18px; }
+  .gust { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .gust svg { position: absolute; left: 0; top: var(--y); width: var(--s); height: var(--s); color: var(--c); opacity: 0;
+    animation: blow var(--d) cubic-bezier(.25, .4, .4, 1) var(--w) both; }
+  @keyframes blow {
+    0% { transform: translate(-140px, 0) rotate(0); opacity: 0; }
+    8% { opacity: .95; }
+    85% { opacity: .9; }
+    100% { transform: translate(var(--x), var(--dy)) rotate(var(--r)); opacity: 0; }
+  }
+  .drift svg { animation: blow var(--d) linear var(--w) infinite; }
+  .seam { position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; z-index: 4; color: var(--paper); }
+
+  /* ---------- In this issue ---------- */
+  .issue-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 40px; }
+  .issue-head p { margin: 0; max-width: 46ch; color: var(--dim); }
+  .stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 34px); max-width: 1180px; }
+  .story { position: relative; }
+  .story figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; box-shadow: 0 2px 0 var(--paper-2), 0 18px 40px rgba(29, 36, 34, .14); background: var(--paper-2); }
+  .story img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .story:hover img { transform: scale(1.04); }
+  .story .pg { position: absolute; top: 12px; left: 12px; background: var(--cream); font: 700 11px/1 var(--text); letter-spacing: .16em; padding: 7px 9px; border-radius: 2px; }
+  .story h3 { font: 400 28px/1.1 var(--display); margin: 18px 0 4px; }
+  .story h3 i { color: var(--maroon); }
+  .story p { margin: 0; color: var(--dim); font-size: 15px; }
+  .also { margin: 40px 0 0; padding-top: 20px; border-top: 1px solid rgba(29, 36, 34, .18); font-size: 15px; color: var(--dim); max-width: 1180px; }
+  .also b { color: var(--ink); font-weight: 700; }
+
+  /* ---------- Feature: the reels ---------- */
+  .reels { background: var(--spruce); color: var(--cream); }
+  .reels .kicker { color: rgba(247, 241, 232, .66); }
+  .reels h2 em { color: var(--ochre); }
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; max-width: 1240px; align-items: start; }
+  .screen-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; box-shadow: 18px 18px 0 var(--maroon), 0 40px 80px rgba(0,0,0,.4); }
+  .screen-frame video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+  .screen-go { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; border-radius: 50%; border: 0; background: var(--rust); color: #fff; cursor: pointer;
+    display: grid; place-items: center; box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: transform .2s, opacity .3s; }
+  .screen-go svg { width: 22px; margin-left: 5px; }
+  .screen-go:hover { transform: scale(1.06); }
+  .playing .screen-go { opacity: 0; pointer-events: none; }
+  .rc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: linear-gradient(transparent, rgba(0,0,0,.78)); opacity: 0; transition: opacity .3s; }
+  .screen-frame:hover .rc, .playing .rc, .rc:focus-within { opacity: 1; }
+  .rc button { background: none; border: 0; color: #fff; cursor: pointer; font: 700 13px var(--text); padding: 6px; }
+  .rc-play svg { width: 12px; }
+  .rc-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); cursor: pointer; }
+  .rc-bar i { display: block; height: 100%; width: 0; background: var(--rust); border-radius: inherit; }
+  .rc-time { font: 500 12px var(--text); color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; }
+  .tabs { display: grid; gap: 14px; }
+  .tab { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; text-align: left; padding: 10px; border-radius: 6px; cursor: pointer;
+    background: rgba(247, 241, 232, .06); border: 1px solid rgba(247, 241, 232, .18); color: var(--cream); font: inherit; transition: background .2s, border-color .2s; }
+  .tab:hover { background: rgba(247, 241, 232, .12); }
+  .tab.on { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .tab img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; width: 100%; }
+  .tab b { display: block; font: 400 22px/1.1 var(--display); }
+  .tab small { display: block; font-size: 13px; opacity: .75; line-height: 1.35; margin-top: 4px; }
+  .tab .play { display: inline-flex; gap: 6px; align-items: center; margin-top: 6px; color: var(--rust); font: 700 12px var(--text); letter-spacing: .1em; text-transform: uppercase; }
+  .tab:not(.on) .play { color: #f0a77f; }
+  .now { margin: 32px 0 0; font-size: 14px; color: rgba(247, 241, 232, .7); }
+
+  /* ---------- The shoot (portraits) ---------- */
+  .shoot { background: var(--paper); overflow: hidden; }
+  .shoot::before { content: ""; position: absolute; left: 0; right: 0; top: 46%; height: 30%; background: var(--rust); opacity: .9;
+    background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 3px, transparent 3px 9px); }
+  .shoot > * { position: relative; }
+  .spread { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 22px); max-width: 1240px; }
+  .spread figure { margin: 0; position: relative; }
+  .spread .ph { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; background: var(--paper-2); box-shadow: 0 16px 34px rgba(29, 36, 34, .18); }
+  .spread img { width: 100%; height: 100%; object-fit: cover; }
+  .spread figcaption { font: 700 11px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-top: 10px; }
+  .spread figure:nth-child(n+5):nth-child(-n+8) figcaption { color: rgba(247, 241, 232, .85); }
+  .shoot-note { margin: 36px 0 0; color: var(--dim); font-size: 15px; }
+
+  /* ---------- Before the camera ---------- */
+  .before { background: var(--paper-2); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+  .before figure { margin: 0; position: relative; max-width: 470px; }
+  .before figure img { border-radius: 2px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; box-shadow: -18px 18px 0 var(--spruce); }
+  .before figure figcaption { position: absolute; right: -14px; bottom: 26px; background: var(--cream); padding: 10px 14px; font: 400 18px/1.2 var(--display); font-style: italic; box-shadow: 0 10px 24px rgba(0,0,0,.12); }
+  .before p { max-width: 56ch; }
+  .facts { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .facts li { border-top: 2px solid var(--ink); padding-top: 12px; font-size: 14px; color: var(--dim); }
+  .facts b { display: block; font: 400 40px/1 var(--display); color: var(--ink); margin-bottom: 6px; }
+
+  /* ---------- Credits ---------- */
+  .credits-sec { background: var(--paper); }
+  .credits { columns: 3; column-gap: clamp(24px, 3.4vw, 54px); max-width: 1240px; border-bottom: 2px solid var(--ink); padding-bottom: 26px; }
+  .cr-group h3 { break-after: avoid; }
+  .cr-group h3 { font: 400 26px/1 var(--display); margin: 0 0 12px; padding-top: 6px; border-top: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; }
+  .cr-group h3 small { font: 700 12px var(--text); letter-spacing: .12em; color: var(--dim); }
+  .cr-group ul { list-style: none; margin: 0 0 26px; padding: 0; }
+  .cr-group li { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(29, 36, 34, .12); break-inside: avoid; font-size: 14.5px; line-height: 1.35; }
+  .cr-group .t { font-weight: 700; }
+  .cr-group .y { grid-column: 2; grid-row: 1; color: var(--dim); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .cr-group .r { grid-column: 1; color: var(--dim); }
+  .cr-group .n { grid-column: 1; font-size: 12px; color: var(--maroon); }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--spruce); color: var(--cream); padding: clamp(70px, 9vw, 120px) var(--gutter) calc(34px + env(safe-area-inset-bottom)); position: relative; }
+  footer .kicker { color: rgba(247, 241, 232, .66); }
+  .contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: end; max-width: 1240px; }
+  .contact h2 { margin-bottom: .3em; }
+  .rep { display: block; background: var(--cream); color: var(--ink); text-decoration: none; padding: 24px 26px; border-radius: 4px; box-shadow: 0 24px 50px rgba(0,0,0,.3); max-width: 440px; transition: transform .2s; }
+  .rep:hover { transform: translateY(-3px); }
+  .rep small { font: 700 11px var(--text); letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+  .rep b { display: block; font: 400 32px/1.1 var(--display); margin: 6px 0; }
+  .rep span { color: var(--rust); font-weight: 700; }
+  .elsewhere { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 22px; }
+  .elsewhere a { color: #f0a77f; font-weight: 700; text-underline-offset: 4px; }
+  .colophon { margin: 70px 0 0; padding-top: 20px; border-top: 1px solid rgba(247, 241, 232, .18); font-size: 13px; color: rgba(247, 241, 232, .7); max-width: 1240px; }
+  .built-by { display: inline-block; font-size: 12px; letter-spacing: .02em; opacity: .85; padding-left: 12px; margin-left: 8px; border-left: 1px solid rgba(247, 241, 232, .25); }
+  .built-by a { color: inherit; text-underline-offset: 3px; }
+
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+  .lightbox::backdrop { background: rgba(21, 40, 36, .95); }
+  .lightbox img { max-height: 88vh; max-width: 88vw; }
+  .lightbox button { position: fixed; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(247, 241, 232, .3); background: rgba(21, 40, 36, .85); color: var(--cream); font-size: 26px; line-height: 1; cursor: pointer; }
+  .lb-prev { left: 16px; top: 50%; } .lb-next { right: 16px; top: 50%; } .lb-close { top: 16px; right: 16px; }
+
+  @media (max-width: 980px) {
+    .feature { grid-template-columns: 1fr; }
+    .tabs { grid-template-columns: 1fr 1fr; }
+    .credits { columns: 2; }
+    .before { grid-template-columns: 1fr; }
+    .spread { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .hero-photo { width: 100%; bottom: 36%; }
+    .hero-photo img { object-position: 40% 16%; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+    .hero::after { display: none; }
+    .masthead span:first-child { color: var(--cream); }
+    .cover { max-width: none; right: var(--gutter); bottom: 54px; }
+    .cover h1 { font-size: clamp(60px, 19vw, 96px); }
+    .cover .line { font-size: 15px; margin-top: 16px; }
+    .masthead span:last-child { color: rgba(29, 36, 34, .72); }
+    .stories { grid-template-columns: 1fr; max-width: 420px; }
+    .tabs { grid-template-columns: 1fr; }
+    .tab { grid-template-columns: 96px 1fr; }
+    .screen-go { width: 72px; height: 72px; }
+    .screen-frame { box-shadow: 8px 8px 0 var(--maroon); }
+    .spread { grid-template-columns: repeat(2, 1fr); }
+    .shoot::before { top: 38%; height: 26%; }
+    .facts { grid-template-columns: 1fr; }
+    .before figure figcaption { right: 8px; }
+    .credits { columns: 1; }
+    .contact { grid-template-columns: 1fr; }
+    .built-by { display: block; margin: 6px 0 0; padding: 0; border: 0; }
+    .lb-prev, .lb-next { top: auto; bottom: 16px; }
+  }
+  @media (pointer: coarse) { .link, .elsewhere a { display: inline-block; padding: 9px 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+    .gust { display: none; }
+  }
+</style>
+<script>
+  // Phones: pin the hero to the first screen height in px (in-app browsers resize svh as the toolbar hides).
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-photo"><img src="assets/photos/sweater.webp" alt="Fiona Vroom in an orange sweater against grey siding" fetchpriority="high"></div>
+  <div class="masthead"><span>The Autumn Issue</span><span>Vancouver</span></div>
+  <div class="gust" aria-hidden="true"></div>
+  <div class="cover">
+    <h1 aria-label="Fiona Vroom"><span aria-hidden="true">F<span class="i-dot">ı<svg class="leaf" viewBox="0 0 24 24"><use href="#maple"/></svg></span>ona<span class="l2">Vroom</span></span></h1>
+    <p class="line">Phyllis Diaz in <b>Murder in a Small Town</b>, Susie in Hallmark's <b>Three Wise Men</b> films.</p>
+    <a class="link go" href="#reels">Watch the reels</a>
+  </div>
+  <svg class="seam" viewBox="0 0 1440 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26V14C160 2 300 22 470 12S760 0 940 12s330 10 500-2v16Z" fill="currentColor"/></svg>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="maple" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l1.7 3.6 2.3-1.2-.6 4.5 3.2-2.6.7 2 3-.6-1.1 3.4 1.6 1-4.6 3.6.6 1.8-4.7-.7.2 5h-1.6l.2-5-4.7.7.6-1.8-4.6-3.6 1.6-1L2.8 7.8l3 .6.7-2 3.2 2.6-.6-4.5 2.3 1.2z"/></symbol></svg>
+
+<section class="sec">
+  <div class="issue-head">
+    <div><p class="kicker">In this issue</p><h2>Three women <em>she plays</em></h2></div>
+    <p>A small-town regular with a band tee for every crisis, three Christmases as Susie, and an Orion in head-to-toe green.</p>
+  </div>
+  <div class="stories">
+    <article class="story"><figure><img src="assets/photos/phyllis-800.webp" alt="Fiona as Phyllis Diaz in a Nirvana tee and leather jacket" loading="lazy" style="object-position:50% 30%"></figure><span class="pg">P. 14</span>
+      <h3>Phyllis Diaz <i>·</i> Murder in a Small Town</h3><p>Fox · Global · Hulu · 2024–25 · 14 episodes</p></article>
+    <article class="story"><figure><img src="assets/photos/susie.webp" alt="Fiona on the Three Wisest Men set" loading="lazy" style="object-position:50% 30%"></figure><span class="pg">P. 22</span>
+      <h3>Susie <i>·</i> Three Wise Men</h3><p>Hallmark · three films, 2022, 2024, 2025</p></article>
+    <article class="story"><figure><img src="assets/photos/lolani.webp" alt="Fiona as Lolani, an Orion, in Star Trek Continues" loading="lazy" style="object-position:50% 30%"></figure><span class="pg">P. 31</span>
+      <h3>Lolani <i>·</i> Star Trek Continues</h3><p>2014 · green from head to toe</p></article>
+  </div>
+  <p class="also"><b>Also in rotation:</b> Ms. Gillies in <b>Snowpiercer</b> (TNT, 16 eps) · Tippy in <b>Grease: Rise of the Pink Ladies</b> · Sandy Kim in <b>Altered Carbon</b> (Netflix) · Carla in <b>The Man in the High Castle</b></p>
+</section>
+
+<section class="sec reels" id="reels">
+  <p class="kicker">Feature</p>
+  <h2>Two reels, <em>pick a mood</em></h2>
+  <div class="feature" data-screen>
+    <div>
+      <div class="screen-frame">
+        <video src="assets/video/comedy.mp4" poster="assets/photos/reel-comedy.webp" preload="none" playsinline></video>
+        <button class="screen-go" aria-label="Play the comedy reel"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></button>
+      </div>
+      <p class="now">Now showing: <span data-now>Comedy reel</span></p>
+    </div>
+    <div class="tabs">
+      <button class="tab on" aria-pressed="true" data-src="assets/video/comedy.mp4" data-poster="assets/photos/reel-comedy.webp" data-title="Comedy reel"><img src="assets/photos/reel-comedy-400.webp" alt="" loading="lazy"><span><b>Comedy</b><small>Power Rangers, sitcoms, Hallmark · 7:02</small><span class="play">&#9654; Play</span></span></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/drama.mp4" data-poster="assets/photos/reel-drama.webp" data-title="Drama reel"><img src="assets/photos/reel-drama-400.webp" alt="" loading="lazy"><span><b>Drama</b><small>The X-Files, The Man in the High Castle, Altered Carbon · 7:49</small><span class="play">&#9654; Play</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec shoot">
+  <p class="kicker">The shoot</p>
+  <h2>Portraits</h2>
+  <div class="spread" data-gallery>
+    <figure><div class="ph"><img src="assets/photos/leaves-800.webp" srcset="assets/photos/leaves-400.webp 400w, assets/photos/leaves-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Fiona lying in autumn leaves" loading="lazy" style="object-position:50% 40%"></div><figcaption>Fall, upside down</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/studio-gold-800.webp" srcset="assets/photos/studio-gold-400.webp 400w, assets/photos/studio-gold-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Studio headshot, warm gold backdrop" loading="lazy"></div><figcaption>Headshot</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/bw-fur-800.webp" srcset="assets/photos/bw-fur-400.webp 400w, assets/photos/bw-fur-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Black and white editorial portrait in a fur coat" loading="lazy"></div><figcaption>Editorial</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/fedora-800.webp" srcset="assets/photos/fedora-400.webp 400w, assets/photos/fedora-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Portrait in a fedora and denim jacket" loading="lazy"></div><figcaption>Outdoors</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/pearls-800.webp" srcset="assets/photos/pearls-400.webp 400w, assets/photos/pearls-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Period curls and pearls" loading="lazy"></div><figcaption>Period</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/collar-800.webp" srcset="assets/photos/collar-400.webp 400w, assets/photos/collar-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="White collar and black vest" loading="lazy"></div><figcaption>Commercial</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/red-glasses-800.webp" srcset="assets/photos/red-glasses-400.webp 400w, assets/photos/red-glasses-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Red glasses and a coral coat" loading="lazy"></div><figcaption>Comedy</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/hat-bw-800.webp" srcset="assets/photos/hat-bw-400.webp 400w, assets/photos/hat-bw-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Black hat and sweater, wide smile" loading="lazy"></div><figcaption>Character</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/studio-teal-800.webp" srcset="assets/photos/studio-teal-400.webp 400w, assets/photos/studio-teal-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Studio headshot, teal backdrop" loading="lazy"></div><figcaption>Headshot</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/blazer-800.webp" srcset="assets/photos/blazer-400.webp 400w, assets/photos/blazer-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Black blazer against a stone wall" loading="lazy"></div><figcaption>Drama</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/yellow-800.webp" srcset="assets/photos/yellow-400.webp 400w, assets/photos/yellow-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Yellow dress in a gold armchair" loading="lazy"></div><figcaption>Lifestyle</figcaption></figure>
+    <figure><div class="ph"><img src="assets/photos/floral-dark-800.webp" srcset="assets/photos/floral-dark-400.webp 400w, assets/photos/floral-dark-800.webp 800w" sizes="(max-width:700px) 48vw, 25vw" alt="Floral blouse on black" loading="lazy" style="object-position:50% 30%"></div><figcaption>Low key</figcaption></figure>
+  </div>
+  <p class="shoot-note">Tap any portrait for the full-size file.</p>
+</section>
+
+<section class="sec before">
+  <figure><img src="assets/photos/floral-800.webp" srcset="assets/photos/floral-400.webp 400w, assets/photos/floral-800.webp 800w" sizes="(max-width:980px) 90vw, 40vw" alt="Fiona twirling a floral dress" loading="lazy" style="object-position:50% 30%"><figcaption>Still a dancer</figcaption></figure>
+  <div>
+    <p class="kicker">Before the camera</p>
+    <h2>Born in Vancouver, <em>trained on stage</em></h2>
+    <p>Ballet from age five, then twenty years of dance, including the Canadian College of Performing Arts. Under Jacques Lemay she sang and danced her way through 21 countries before turning to screen, where she has worked with Christoph Waltz, Nicolas Cage and Vera Farmiga, and been directed by Tim Burton and Justin Lin.</p>
+    <p>In 2025 the <b>Murder in a Small Town</b> cast was nominated at the Leo Awards.</p>
+    <ul class="facts">
+      <li><b>78</b>acting credits on IMDb</li>
+      <li><b>21</b>countries on tour as a singer and dancer</li>
+      <li><b>4</b>producing credits</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec credits-sec" id="credits">
+  <p class="kicker">Index</p>
+  <h2>Every credit</h2>
+<!--CREDITS-->
+<div class="credits" data-credits>
+<section class="cr-group" data-h="Television"><h3>Television <small>31</small></h3><ul>
+<li><span class="t">Murder in a Small Town</span><span class="r">Phyllis Diaz</span><span class="y">2024–25</span><span class="n">Fox · Global · Hulu · 14 eps</span></li>
+<li><span class="t">Snowpiercer</span><span class="r">Ms. Gillies</span><span class="y">2020–24</span><span class="n">TNT · 16 eps</span></li>
+<li><span class="t">Wild Cards</span><span class="r">Irma</span><span class="y">2024</span><span class="n">1 ep</span></li>
+<li><span class="t">Grease: Rise of the Pink Ladies</span><span class="r">Tippy</span><span class="y">2023</span><span class="n">4 eps</span></li>
+<li><span class="t">Family Law</span><span class="r">Parker Banning</span><span class="y">2021</span><span class="n">4 eps</span></li>
+<li><span class="t">Upload</span><span class="r">Ruby Kannerman</span><span class="y">2020</span><span class="n">1 ep</span></li>
+<li><span class="t">Are You Afraid of the Dark?</span><span class="r">Hannah</span><span class="y">2019</span><span class="n">Nickelodeon · 3 eps</span></li>
+<li><span class="t">The Man in the High Castle</span><span class="r">Carla</span><span class="y">2016–18</span><span class="n">Prime Video · 4 eps</span></li>
+<li><span class="t">Trial &amp; Error</span><span class="r">Amanda Silva</span><span class="y">2018</span><span class="n">NBC · 2 eps</span></li>
+<li><span class="t">Take Two</span><span class="r">Megan Murphy</span><span class="y">2018</span><span class="n">1 ep</span></li>
+<li><span class="t">The X-Files</span><span class="r">Young Cassandra / Barbara Beaumont</span><span class="y">2018</span><span class="n">Fox · 2 eps</span></li>
+<li><span class="t">Altered Carbon</span><span class="r">Sandy Kim</span><span class="y">2018</span><span class="n">Netflix · 5 eps</span></li>
+<li><span class="t">Dirk Gently&#x27;s Holistic Detective Agency</span><span class="r">Wilson</span><span class="y">2016–17</span><span class="n">BBC America · 3 eps</span></li>
+<li><span class="t">Lucifer</span><span class="r">Nurse</span><span class="y">2017</span><span class="n">1 ep</span></li>
+<li><span class="t">Van Helsing</span><span class="r">Wendy</span><span class="y">2016</span><span class="n">1 ep</span></li>
+<li><span class="t">Hell on Wheels</span><span class="r">Hanna Strobridge</span><span class="y">2015–16</span><span class="n">AMC · 4 eps</span></li>
+<li><span class="t">Bates Motel</span><span class="r">Vicki Monroe</span><span class="y">2015–16</span><span class="n">A&amp;E · 4 eps</span></li>
+<li><span class="t">iZombie</span><span class="r">Grace LeGare</span><span class="y">2016</span><span class="n">The CW · 1 ep</span></li>
+<li><span class="t">Ties That Bind</span><span class="r">Kristen Preston</span><span class="y">2015</span><span class="n">1 ep</span></li>
+<li><span class="t">Motive</span><span class="r">Maura</span><span class="y">2015</span><span class="n">CTV · 1 ep</span></li>
+<li><span class="t">Package Deal</span><span class="r">Gale</span><span class="y">2014</span><span class="n">1 ep</span></li>
+<li><span class="t">Single &amp; Dating in Vancouver</span><span class="r">Leslie</span><span class="y">2013–14</span><span class="n">3 eps</span></li>
+<li><span class="t">Star Trek Continues</span><span class="r">Lolani</span><span class="y">2014</span><span class="n">1 ep</span></li>
+<li><span class="t">The True Heroines</span><span class="r">Pearl Andrews</span><span class="y">2011–13</span><span class="n">6 eps</span></li>
+<li><span class="t">Tower Prep</span><span class="r">Siren #1</span><span class="y">2010</span><span class="n">1 ep</span></li>
+<li><span class="t">Supernatural</span><span class="r">Nurse / Dental Assistant</span><span class="y">2010</span><span class="n">The CW · 2 eps</span></li>
+<li><span class="t">Eureka</span><span class="r">GD Employee</span><span class="y">2010</span><span class="n">1 ep</span></li>
+<li><span class="t">Human Target</span><span class="r">Bartender</span><span class="y">2010</span><span class="n">1 ep</span></li>
+<li><span class="t">Alice</span><span class="r">Dancer</span><span class="y">2009</span><span class="n">2 eps</span></li>
+<li><span class="t">Kyle XY</span><span class="r">Arguing Girl</span><span class="y">2008</span><span class="n">2 eps</span></li>
+<li><span class="t">Psych</span><span class="r">Samantha</span><span class="y">2008</span><span class="n">USA · 1 ep</span></li>
+</ul></section>
+<section class="cr-group" data-h="TV movies"><h3>TV movies <small>31</small></h3><ul>
+<li><span class="t">Three Wisest Men</span><span class="r">Susie</span><span class="y">2025</span><span class="n">Hallmark</span></li>
+<li><span class="t">Three Wiser Men and a Boy</span><span class="r">Susie</span><span class="y">2024</span><span class="n">Hallmark</span></li>
+<li><span class="t">Curious Caterer: Forbidden Fruit</span><span class="r">Claire</span><span class="y">2024</span></li>
+<li><span class="t">The Wedding Veil Expectations</span><span class="r">Lucy</span><span class="y">2023</span></li>
+<li><span class="t">Three Wise Men and a Baby</span><span class="r">Susie</span><span class="y">2022</span><span class="n">Hallmark</span></li>
+<li><span class="t">The Wedding Veil</span><span class="r">Lucy</span><span class="y">2022</span></li>
+<li><span class="t">Nantucket Noel</span><span class="r">Harriet</span><span class="y">2021</span></li>
+<li><span class="t">Deliver by Christmas</span><span class="r">Jessica</span><span class="y">2020</span></li>
+<li><span class="t">Picture Perfect Mysteries: Exit, Stage Death</span><span class="r">Megan</span><span class="y">2020</span></li>
+<li><span class="t">Love in Store</span><span class="r">Savannah</span><span class="y">2020</span></li>
+<li><span class="t">Sailing Into Love</span><span class="r">Christine</span><span class="y">2019</span></li>
+<li><span class="t">Flip That Romance</span><span class="r">Teri</span><span class="y">2019</span></li>
+<li><span class="t">Santa&#x27;s Boots</span><span class="r">Ivy</span><span class="y">2018</span></li>
+<li><span class="t">Runaway Christmas Bride</span><span class="r">Becca</span><span class="y">2017</span></li>
+<li><span class="t">Miss Christmas</span><span class="r">Erin</span><span class="y">2017</span></li>
+<li><span class="t">The Lost Wife of Robert Durst</span><span class="r">Eleanor Schwank</span><span class="y">2017</span></li>
+<li><span class="t">Psycho Wedding Crasher</span><span class="r">Marci Belle</span><span class="y">2017</span></li>
+<li><span class="t">Moonlight in Vermont</span><span class="r">Angela</span><span class="y">2017</span></li>
+<li><span class="t">Manny Dearest</span><span class="r">Gillian Hagen</span><span class="y">2017</span></li>
+<li><span class="t">Death of a Vegas Showgirl</span><span class="r">Roxie</span><span class="y">2016</span></li>
+<li><span class="t">Garage Sale Mystery: The Novel Murders</span><span class="r">Maggie</span><span class="y">2016</span></li>
+<li><span class="t">A Time to Dance</span><span class="r">Beth Chapman</span><span class="y">2016</span></li>
+<li><span class="t">Appetite for Love</span><span class="r">Penny Laterner</span><span class="y">2016</span></li>
+<li><span class="t">Garage Sale Mystery: Guilty Until Proven Innocent</span><span class="r">Maggie</span><span class="y">2016</span></li>
+<li><span class="t">Once Upon a Holiday</span><span class="r">Theresa</span><span class="y">2015</span></li>
+<li><span class="t">Autumn Dreams</span><span class="r">Mary Lou</span><span class="y">2015</span></li>
+<li><span class="t">R.L. Stine&#x27;s Monsterville: Cabinet of Souls</span><span class="r">Nora</span><span class="y">2015</span></li>
+<li><span class="t">A Bone to Pick: An Aurora Teagarden Mystery</span><span class="r">Carey Reilly</span><span class="y">2015</span></li>
+<li><span class="t">Run for Your Life</span><span class="r">Jane</span><span class="y">2014</span></li>
+<li><span class="t">Lucky in Love</span><span class="r">Waitress</span><span class="y">2014</span></li>
+<li><span class="t">Broken Trust</span><span class="r">Clarisse</span><span class="y">2012</span></li>
+</ul></section>
+<section class="cr-group" data-h="Film"><h3>Film <small>9</small></h3><ul>
+<li><span class="t">Bigger Fatter Liar</span><span class="r">Penny</span><span class="y">2017</span></li>
+<li><span class="t">Power Rangers</span><span class="r">Fenix Saleswoman / Yellow Ranger</span><span class="y">2017</span></li>
+<li><span class="t">Army of One</span><span class="r">Airline Employee Lady</span><span class="y">2016</span></li>
+<li><span class="t">The 9th Life of Louis Drax</span><span class="r">Receptionist</span><span class="y">2016</span></li>
+<li><span class="t">Star Trek Beyond</span><span class="r">Orion Girl</span><span class="y">2016</span></li>
+<li><span class="t">Kindergarten Cop 2</span><span class="r">Michelle</span><span class="y">2016</span></li>
+<li><span class="t">What an Idiot</span><span class="r">Dancer at Club</span><span class="y">2014</span></li>
+<li><span class="t">Big Eyes</span><span class="r">Gallery Assistant</span><span class="y">2014</span></li>
+<li><span class="t">Step Up All In</span><span class="r">Assistant Stylist</span><span class="y">2014</span></li>
+</ul></section>
+<section class="cr-group" data-h="Shorts"><h3>Shorts <small>7</small></h3><ul>
+<li><span class="t">Tipped</span><span class="r">Debbie</span><span class="y">2019</span></li>
+<li><span class="t">Save Yourself</span><span class="r">Charlotte</span><span class="y">2019</span></li>
+<li><span class="t">Pumpkin</span><span class="r">Mom</span><span class="y">2018</span></li>
+<li><span class="t">Mattress</span><span class="r">Ms. Roberts</span><span class="y">2014</span></li>
+<li><span class="t">How to Deal with an Axe Murderer</span><span class="r">Natalie</span><span class="y">2014</span></li>
+<li><span class="t">Under the Bridge of Fear</span><span class="r">True Heroines Cabaret Dancer</span><span class="y">2013</span></li>
+<li><span class="t">In the Middle</span><span class="r">Elizabeth</span><span class="y">2012</span></li>
+</ul></section>
+</div>
+<!--/CREDITS-->
+</section>
+
+<footer>
+  <div class="contact">
+    <div>
+      <p class="kicker">Casting &amp; bookings</p>
+      <h2>Book Fiona</h2>
+      <div class="elsewhere"><a href="https://www.imdb.com/name/nm2922677/" rel="noopener">IMDb</a><a href="https://www.instagram.com/fionavroom/" rel="noopener">Instagram</a></div>
+    </div>
+    <a class="rep" href="https://www.instagram.com/triskotalent/" rel="noopener"><small>Film &amp; television</small><b>Trisko Talent</b><span>Vancouver &rarr;</span></a>
+  </div>
+  <p class="colophon">&copy; 2026 Fiona Vroom <span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech" rel="noopener">harrisonkeen.tech</a> · not Fiona Vroom's official site</span></p>
+</footer>
+
+<script>
+  // The gust: 16 leaves blow across once; 4 keep drifting slowly as background.
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const g = document.querySelector('.gust'), W = g.clientWidth, H = g.clientHeight;
+    const cols = ['var(--rust)', 'var(--amber)', 'var(--maroon)', 'var(--ochre)'];
+    const leaf = (i, drift) => {
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24');
+      s.innerHTML = '<use href="#maple"/>';
+      const size = drift ? 18 + Math.random() * 10 : 20 + Math.random() * 34;
+      s.style.cssText = `--y:${Math.round(H * (.08 + Math.random() * .8))}px;--s:${Math.round(size)}px;--c:${cols[i % 4]};`
+        + `--x:${Math.round(W + 200)}px;--dy:${Math.round((Math.random() - .3) * H * .5)}px;--r:${Math.round(360 + Math.random() * 540)}deg;`
+        + `--d:${drift ? (14 + Math.random() * 8).toFixed(1) : (1.6 + Math.random() * .9).toFixed(2)}s;--w:${drift ? (2.4 + i * 3.1).toFixed(1) : (Math.random() * .55).toFixed(2)}s`;
+      return s;
+    };
+    for (let i = 0; i < 16; i++) g.append(leaf(i, false));
+    const d = document.createElement('div'); d.className = 'drift'; d.style.cssText = 'position:absolute;inset:0';
+    for (let i = 0; i < 4; i++) d.append(leaf(i, true));
+    g.append(d);
+  })();
+</script>
+<script src="assets/fiona.js" defer></script>
+<script src="assets/picker.js" defer></script>
+</body>
+</html>
